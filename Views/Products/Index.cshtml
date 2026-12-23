@@ -1,0 +1,40 @@
+﻿@model IEnumerable<ShoppingCartApp.Models.Product>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Our Products</h2>
+    
+    <div class="row">
+        @foreach (var product in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="product-card">
+                    <div class="card-image">
+                        <img src="@product.ImageUrl" alt="@product.Name">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">@product.Name</h3>
+                        <p class="card-description">@product.Description</p>
+                        
+                        <div class="tech-tags">
+                            <span class="tag tag-category">@product.Category</span>
+                            <span class="tag tag-price">$@product.Price.ToString("F2")</span>
+                        </div>
+
+                        <div class="card-actions">
+                            <a asp-action="Details" asp-route-id="@product.Id" class="btn btn-secondary">Details</a>
+                            <form asp-controller="Cart" asp-action="AddToCart" method="post" class="d-inline">
+                                <input type="hidden" name="productId" value="@product.Id" />
+                                <input type="hidden" name="quantity" value="1" />
+                                <button type="submit" class="btn btn-primary">Add to Cart</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ShoppingCartApp</title>
+    
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <!-- Bootstrap Icons (Ye line zaroori hai icons ke liye!) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; display: flex; flex-direction: column; min-height: 100vh;">
+    
+    <!-- HEADER & NAVBAR -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold fs-4 text-primary" asp-area="" asp-controller="Products" asp-action="Index">
+                    <i class="bi bi-shop"></i> ShoppingCartApp
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1 ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-semibold" asp-area="" asp-controller="Products" asp-action="Index">
+                                <i class="bi bi-box-seam"></i> Products
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-semibold position-relative" asp-area="" asp-controller="Cart" asp-action="Index">
+                                <i class="bi bi-cart3"></i> Cart
+                                @await Component.InvokeAsync("CartCount")
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="container flex-grow-1">
+        <main role="main" class="pb-3 pt-4">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="border-top footer text-muted mt-5 bg-white">
+        <div class="container py-4">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5 class="fw-bold text-dark"><i class="bi bi-shop"></i> ShoppingCartApp</h5>
+                    <p class="text-muted small">Your one-stop shop for the best electronic products at unbeatable prices.</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5 class="fw-bold text-dark">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a asp-controller="Products" asp-action="Index" class="text-muted text-decoration-none"><i class="bi bi-chevron-right small"></i> Products</a></li>
+                        <li class="mb-2"><a asp-controller="Cart" asp-action="Index" class="text-muted text-decoration-none"><i class="bi bi-chevron-right small"></i> My Cart</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5 class="fw-bold text-dark">Contact Us</h5>
+                    <p class="text-muted small mb-2"><i class="bi bi-envelope-fill text-primary"></i> support@shoppingcart.com</p>
+                    <p class="text-muted small"><i class="bi bi-telephone-fill text-primary"></i> +1 234 567 8900</p>
+                </div>
+            </div>
+            <hr class="my-3">
+            <div class="text-center pt-2">
+                <p class="text-muted small mb-0">&copy; @DateTime.Now.Year - ShoppingCartApp. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Order Success";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+            <div class="card border-0 shadow-lg">
+                <div class="card-body p-5">
+                    <div class="mb-4">
+                        <i class="bi bi-check-circle-fill text-success" style="font-size: 5rem;"></i>
+                    </div>
+                    <h2 class="mb-3">Order Placed Successfully!</h2>
+                    <p class="lead mb-4">Thank you for your purchase. Your order will be delivered soon.</p>
+                    <a asp-controller="Products" asp-action="Index" class="btn btn-primary btn-lg">
+                        Continue Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
